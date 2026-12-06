@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Arial");
+  size-adjust: 100%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono Fallback";
+  src: local("Consolas"), local("Courier New");
+  size-adjust: 104%;
+  ascent-override: 98%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Identidade visual Quadrat — derivada diretamente do logo (azul cobalto + preto + mineral) */
+  --bg-page: #FFFFFF;
+  --bg-surface: #F4F4F1;
+  --bg-surface-strong: #EAEAE5;
+  --bg-dark: #0B0D14;
+  --bg-dark-elevated: #121626;
+
+  --border-subtle: rgba(11, 13, 20, 0.16);
+  --border-strong: #0B0D14;
+
+  --text-strong: #0B0D14;
+  --text-body: #252833;
+  --text-muted: #4D5263;
+
+  --brand-cobalt: #1D277A;
+  --brand-cobalt-dark: #131A57;
+  --brand-cobalt-soft: #E9ECFA;
+
+  --status-positive-text: #1F6B43;
+  --status-positive-bg: #E6F4EC;
+
+  /* Escala tipográfica */
+  --type-12: 0.75rem;
+  --type-14: 0.875rem;
+  --type-16: 1rem;
+  --type-18: 1.125rem;
+  --type-20: 1.25rem;
+  --type-24: 1.5rem;
+  --type-32: clamp(1.625rem, 2.3vw, 2rem);
+  --type-44: clamp(1.9rem, 3.3vw, 2.625rem);
+  --type-56: clamp(2.25rem, 4.4vw, 3.5rem);
+}
+
+@theme inline {
+  --font-display: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
+  --font-sans: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono Fallback", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-strong);
+    font-family: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-body);
+    overflow-x: clip;
+    font-style: normal;
+  }
+
+  em,
+  i,
+  cite,
+  address {
+    font-style: normal;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--brand-cobalt);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Assinatura Geométrica Quadrat — cortes inspirados no prisma do símbolo
+   ========================================================================== */
+
+.chanfro-quadrat {
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+}
+
+.chanfro-quadrat-sm {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+/* ==========================================================================
+   Hierarquia Tipográfica — Public Sans + IBM Plex Mono
+   ========================================================================== */
+
+.heading-1 {
+  font-size: var(--type-56);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.heading-2 {
+  font-size: var(--type-44);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.heading-3 {
+  font-size: var(--type-32);
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.heading-4 {
+  font-size: var(--type-20);
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.heading-5 {
+  font-size: var(--type-18);
+  line-height: 1.35;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.title-2 {
+  font-size: var(--type-18);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.title-3 {
+  font-size: var(--type-16);
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.title-4 {
+  font-size: var(--type-14);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.body-lead {
+  font-size: var(--type-18);
+  line-height: 1.6;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.body-3 {
+  font-size: var(--type-16);
+  line-height: 1.62;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.body-6 {
+  font-size: var(--type-14);
+  line-height: 1.55;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.button-md {
+  font-size: var(--type-16);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.button-sm {
+  font-size: var(--type-14);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.caption-mono {
+  font-family: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
+  font-size: var(--type-12);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.caption-mono-medium {
+  font-family: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
+  font-size: var(--type-12);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.stat-number-display {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.stat-number {
+  font-family: var(--font-ibm-plex-mono), "IBM Plex Mono Fallback", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.skip-to-content {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  background-color: var(--brand-cobalt);
+  color: #FFFFFF;
+  padding: 12px 16px;
+  font-size: var(--type-14);
+  font-weight: 600;
+}
+
+.skip-to-content:focus {
+  top: 16px;
+}
+
+@keyframes acordeao-abrir {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes acordeao-fechar {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.acordeao-conteudo[data-state="open"] {
+  animation: acordeao-abrir 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.acordeao-conteudo[data-state="closed"] {
+  animation: acordeao-fechar 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acordeao-conteudo[data-state="open"],
+  .acordeao-conteudo[data-state="closed"] {
+    animation: none;
+  }
+}

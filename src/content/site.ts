@@ -1,0 +1,95 @@
+export const DADOS_SITE = {
+  nomeMarca: "Quadrat Engenharia e Topografia",
+  nomeCurto: "Quadrat",
+  tagline: "Precisão que transforma dados em decisões.",
+  urlSite: "https://quadratengenharia.com",
+  logo: "/images/logo-quadrat.png",
+  textoAlternativoLogo: "Logo Quadrat Engenharia e Topografia",
+  numeroWhatsApp: "5541984833963",
+  telefoneWhatsAppExibicao: "+55 41 98483-3963",
+  email: "quadrat@quadratengenharia.com",
+  endereco: {
+    logradouro: "R. Mal. Deodoro da Fonseca, 1485",
+    bairro: "Centro",
+    cidade: "São José dos Pinhais",
+    estado: "PR",
+    cep: "CEP 83005-350",
+    completo:
+      "R. Mal. Deodoro da Fonseca, 1485, Centro, São José dos Pinhais, PR, CEP 83005-350",
+    urlGoogleMaps:
+      "https://www.google.com/maps/search/?api=1&query=R.+Mal.+Deodoro+da+Fonseca,+1485,+Centro,+S%C3%A3o+Jos%C3%A9+dos+Pinhais,+PR,+83005-350",
+  },
+  horarioAtendimento: "Segunda a sexta, das 08h às 18h",
+} as const;
+
+export function montarLinkWhatsApp(
+  assunto?: string,
+  mensagemPersonalizada?: string
+): string {
+  const mensagem = mensagemPersonalizada
+    ? mensagemPersonalizada
+    : assunto
+      ? `Olá, equipe da Quadrat. Gostaria de solicitar um orçamento para ${assunto}.`
+      : "Olá, equipe da Quadrat. Gostaria de solicitar um orçamento.";
+
+  return `https://api.whatsapp.com/send/?phone=${DADOS_SITE.numeroWhatsApp}&text=${encodeURIComponent(mensagem)}`;
+}
+
+export interface ItemNavegacao {
+  rotulo: string;
+  caminho: string;
+}
+
+export const ITENS_NAVEGACAO_PRINCIPAL: ItemNavegacao[] = [
+  { rotulo: "Início", caminho: "/" },
+  { rotulo: "Serviços", caminho: "/servicos" },
+  { rotulo: "Tecnologia", caminho: "/tecnologia" },
+  { rotulo: "Sobre", caminho: "/sobre" },
+  { rotulo: "Contato", caminho: "/contato" },
+];
+
+export const SEO_PAGINAS = {
+  inicio: {
+    titulo:
+      "Quadrat Engenharia e Topografia | Topografia, Laser Scanning e Geotecnologia",
+    descricao:
+      "Levantamentos topográficos planialtimétricos, laser scanning 3D, batimetria, georreferenciamento, locação de obras e aerofotogrametria. Sede em São José dos Pinhais, PR, com atendimento em todo o Brasil.",
+    canonica: "/",
+  },
+  servicos: {
+    titulo: "Serviços | Quadrat Engenharia e Topografia",
+    descricao:
+      "Conheça os serviços da Quadrat: topografia, laser scanning 3D, batimetria, georreferenciamento, locação de obras, aerofotogrametria, engenharia e incorporação.",
+    canonica: "/servicos",
+  },
+  tecnologia: {
+    titulo: "Tecnologia e Equipamentos | Quadrat Engenharia e Topografia",
+    descricao:
+      "Frota própria da Quadrat: receptores GNSS CHCNAV, estação total, drones DJI com sensor LiDAR, embarcação batimétrica Apache 3 Pro e laser scanner Leica RTC360 VIS.",
+    canonica: "/tecnologia",
+  },
+  sobre: {
+    titulo: "Sobre a Quadrat | Quadrat Engenharia e Topografia",
+    descricao:
+      "Conheça a Quadrat Engenharia e Topografia: estrutura independente em topografia, engenharia e incorporação, com sede em São José dos Pinhais e atuação nacional.",
+    canonica: "/sobre",
+  },
+  contato: {
+    titulo: "Contato e Orçamento | Quadrat Engenharia e Topografia",
+    descricao:
+      "Solicite orçamento de topografia e engenharia pelo WhatsApp ou formulário. Atendimento da Quadrat em São José dos Pinhais, PR, para projetos em todo o Brasil.",
+    canonica: "/contato",
+  },
+  privacidade: {
+    titulo: "Política de Privacidade | Quadrat Engenharia e Topografia",
+    descricao:
+      "Política de Privacidade da Quadrat Engenharia e Topografia em conformidade com a Lei Geral de Proteção de Dados (LGPD).",
+    canonica: "/politica-de-privacidade",
+  },
+  termos: {
+    titulo: "Termos de Uso | Quadrat Engenharia e Topografia",
+    descricao:
+      "Termos e condições gerais de uso do site institucional da Quadrat Engenharia e Topografia.",
+    canonica: "/termos",
+  },
+} as const;

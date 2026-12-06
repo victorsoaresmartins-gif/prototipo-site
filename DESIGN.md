@@ -1,0 +1,105 @@
+# Design System: Quadrat Engenharia e Topografia
+
+Documento oficial de direção visual, tipografia, geometria, componentes e movimento do site da **Quadrat Engenharia e Topografia**. Serve como fonte única de verdade para qualquer evolução ou auditoria de interface, garantindo coerência de marca e eliminando padrões genéricos de template.
+
+---
+
+## 1. Visual Theme & Atmosphere
+
+**Identidade:** Engenharia de precisão, presença sólida em campo e linguagem arquitetônica brasileira.
+
+O site deve transmitir a segurança técnica de uma empresa de topografia com frota própria de sensores avançados (CHCNAV, Leica e DJI) — no mesmo patamar institucional de grandes empresas de engenharia e infraestrutura (`Priner`, `TSE Engenharia`, `TPF Engenharia`), mantendo foco central em **Topografia** e conduzindo o visitante ao contato pelo WhatsApp de maneira natural e sem insistência.
+
+- **Clima geral:** Sóbrio, preciso, fotográfico e arquitetônico.
+- **Relação entre texto e imagem:** Conteúdo e fotografia trabalham envolvidos entre si (composições em largura total, sobreposições editoriais e contraste direto), nunca como “caixinhas soltas” desconectadas do contexto de campo.
+- **Assinatura da marca:** Derivada diretamente do símbolo da Quadrat (`public/images/logo-quadrat.png`) — o prisma facetado em perspectiva azul cobalto acompanhado pela barra lateral preta e tipografia modular.
+
+---
+
+## 2. Color Palette & Roles
+
+| Nome Descritivo | Hex | Papel Funcional |
+| --- | --- | --- |
+| **Azul Cobalto Quadrat** | `#1D277A` | Cor institucional primária extraída do prisma da logo. Usada em CTAs principais, destaques técnicos, blocos de impacto, barra ativa do menu e faixa de manifesto. |
+| **Azul Cobalto Profundo** | `#131A57` | Estado de ênfase escura sobre elementos em Azul Cobalto quando necessário contraste adicional. |
+| **Preto Técnico Obsidiana** | `#0B0D14` | Cor estrutural principal, vinda da barra lateral e do lettering da logo. Usada em cabeçalhos de páginas internas, seção escura de segmentos, títulos principais, réguas estruturais de 2 px e bordas de definição. |
+| **Grafite de Leitura** | `#252833` | Corpo de texto padrão em fundos claros. Alto contraste real, sem cinza lavado ou apagado. |
+| **Ardósia Secundária** | `#4D5263` | Textos auxiliares, metadados de apoio e notas discretas em fundos claros. |
+| **Branco Puro** | `#FFFFFF` | Superfície base limpa para seções de respiro, formulários, cards navegáveis e textos sobre fundos escuros. |
+| **Mineral Claro** | `#F4F4F1` | Superfície clara quente e arquitetônica para alternância de seções (substitui o cinza-azulado genérico de templates SaaS). |
+| **Mineral Estrutural** | `#EAEAE5` | Fundo neutro para áreas de imagem em carregamento ou placeholders técnicos discretos. |
+| **Azul Névoa de Leitura** | `#C9D2F5` | Texto secundário de alta legibilidade sobre fundos em Preto Técnico (`#0B0D14`) ou Azul Cobalto (`#1D277A`). |
+| **Verde Validação Técnica** | `#1F6B43` (fundo `#E6F4EC`) | Reservado exclusivamente a confirmações de estado positivo (ex.: validação do formulário). |
+
+---
+
+## 3. Typography Rules
+
+### Famílias Tipográficas
+- **Fonte principal (UI, títulos e corpo):** **Manrope** (`400`, `500`, `600`, `700`) — sem serifa, formal, geométrica com refinamento arquitetônico contemporâneo (evolução sutil sobre a Public Sans, mantendo a mesma seriedade institucional com leitura mais limpa e autoral).
+- **Fonte técnica auxiliar:** **IBM Plex Mono** (`400`, `500`) — uso **estritamente funcional** apenas em números tabulares, especificações técnicas de equipamentos e códigos numéricos de sequência (`01`, `02`).
+  - **Restrição:** não usar monospace em links de navegação, breadcrumbs, rodapé ou rótulos genéricos de texto corrido.
+
+### Regras Tipográficas
+- Sem itálico em toda a interface (`font-style: normal`).
+- Peso máximo limitado a `700` (bold); nunca usar `900` (black).
+- Títulos com `text-wrap: balance` e textos corridos com `text-wrap: pretty` para evitar palavras órfãs.
+- Números de indicadores e tabelas sempre com `font-variant-numeric: tabular-nums`.
+- Sem hífens soltos no meio de frases editoriais.
+
+---
+
+## 4. Geometry, Brand Signature & Anti-AI Rules
+
+### Geometria da Marca (Preservar e Valorizar)
+- **Cantos secos e arquitetônicos:** elementos estruturais, botões, inputs e painéis usam cantos retos (`rounded-none`), reforçando rigor geométrico de topografia e engenharia.
+- **Corte chanfrado no canto superior direito (`.chanfro-quadrat`):** recorte diagonal de 16 px a 28 px no canto superior direito de blocos de destaque (sobreposição da apresentação, painel ativo de soluções e chamada final), simulando o ângulo em perspectiva do prisma da logo da Quadrat.
+- **Silhueta do prisma da logo (`MarcaPrisma`):** inserida em baixa opacidade apenas em blocos escuros ou institucionais (`SecaoSegmentos`, `SecaoTagline`, `SecaoCtaFinal` e cabeçalhos escuros) para envolver o conteúdo na identidade da marca sem competir com o texto.
+
+### Regras Estritas Anti-IA (Proibido no Projeto)
+- **Sem coordenadas geográficas decorativas na interface:** não exibir `25°32′ S · 49°12′ O` no Hero, Rodapé ou Menu Mobile. Usar apenas localização real legível (`São José dos Pinhais, PR`).
+- **Sem sombras deslocadas estilo neobrutalista:** não usar `shadow-[5px_5px_0_0_...]` em cards ou avisos; elevação e destaque devem vir de contraste de borda em Preto Técnico (`#0B0D14`), mudança limpa de superfície ou barra de acento em Azul Cobalto (`#1D277A`).
+- **Sem caixas dentro de caixas:** nunca aninhar múltiplas bordas fechadas (foto com borda dentro de card com borda + tabela com borda). Fotos ficam sangradas em sua coluna; tabelas e listas usam régua superior de 2 px (`#0B0D14`) e divisórias horizontais sutis (`rgba(11, 13, 20, 0.16)`).
+- **Sem selos em caixinha pastel acima de títulos:** quando um sobrescrito for necessário, usar tipografia limpa acompanhada da assinatura discreta de duas barras inclinadas apenas onde agregar hierarquia real (evitar repetição mecânica acima de cada título).
+- **Sem blocos genéricos de SaaS ou conteúdo vazio:** sem mapa do Brasil, sem depoimentos vazios, sem mockups artificiais de software e sem excesso de botões de WhatsApp repetidos em toda seção.
+
+---
+
+## 5. Component Stylings
+
+- **Cabeçalho (`BarraNavegacao`):** barra limpa fixa no topo, fundo branco translúcido, linha inferior nítida (`rgba(11, 13, 20, 0.18)`), rota ativa marcada por barra inferior de 2 px em Azul Cobalto (`#1D277A`) e um único CTA sóbrio à direita.
+- **Botões (`Botao`):** cantos retos, foco visível de 2 px em `#1D277A`, feedback físico sutil no clique (`scale(0.98)`). Primário em Azul Cobalto `#1D277A` escurecendo para `#0B0D14` no hover; secundário branco com borda `#0B0D14` invertendo para fundo `#0B0D14` no hover.
+- **Cards clicáveis (Serviços e áreas):** borda única definida (`rgba(11, 13, 20, 0.22)`), fechando em `#0B0D14` no hover com micro-zoom suave na fotografia e deslocamento discreto na seta. Sem sombra sólida deslocada.
+- **Explorador de soluções (`SecaoSolucoesTopografia`):** lista numerada limpa à esquerda com estado ativo em `#0B0D14` + acento `#1D277A`; à direita, fotografia real em grande formato com painel chanfrado sobreposto na base e transição fluida entre soluções.
+- **Acordeão (`AcordeaoPerguntas`):** baseado em `@radix-ui/react-accordion`, sem caixas individuais — lista contínua com régua superior de 2 px em `#0B0D14` e divisórias horizontais.
+- **Formulário (`FormularioOrcamento`):** moldura única nítida em `#0B0D14` (2 px), inputs com cantos retos e borda escura definida, foco nítido em `#1D277A`, validação inline sem alertas nativos.
+- **Rodapé (`Rodape`):** compacto, fundo Mineral Claro (`#F4F4F1`), linha superior de 2 px em `#0B0D14`, serviços organizados em 2 colunas enxutas e barra inferior em linha única sem coordenadas decorativas.
+
+---
+
+## 6. Motion Philosophy (Emil Kowalski)
+
+Todo movimento precisa ter **propósito funcional**, respeitar a **frequência de uso** e preservar a sobriedade da identidade Quadrat:
+
+- **Curva padrão de saída (enter/state):** `cubic-bezier(0.22, 1, 0.36, 1)` (desaceleração firme e natural, nunca `linear` ou `ease-in`).
+- **Durações calibradas:**
+  - Micro-interações frequentes (hover de links, botões, seleção de abas): `150 ms` a `200 ms`.
+  - Transições de estado interativo (troca de solução no explorador, abertura de acordeão, menu mobile): `220 ms` a `280 ms`.
+  - Revelações de destaque (Hero inicial e manifesto da tagline): até `500 ms`, uma única vez.
+- **Sem excesso de fade-in ao rolar:** evitar envolver cada seção e cada card em animações de scroll repetitivas (`whileInView` em todo bloco faz o site parecer artificial e lento para quem rola rápido). Priorizar fluidez real nas **interações que o usuário aciona** (seletor de soluções com crossfade suave, acordeão fluido, feedback tátil de clique).
+- **Performance e acessibilidade:** animar prioritariamente `transform` e `opacity`, evitar animações que bloqueiem interrupção do usuário e respeitar rigorosamente `prefers-reduced-motion`.
+
+---
+
+## 7. Layout Principles
+
+- **Largura máxima de conteúdo:** `1280px` (`max-w-7xl`), com respiro horizontal progressivo (`16px` mobile → `24px` tablet → `32px` desktop).
+- **Alternância limpa de atmosferas na Home:**
+  1. Abertura fotográfica imersiva (`#0B0D14` + foto real em tela cheia)
+  2. Apresentação em campo (`#F4F4F1` + foto real + bloco chanfrado `#1D277A`)
+  3. Explorador interativo de soluções em Topografia (`#FFFFFF` + palco fotográfico escuro)
+  4. Segmentos atendidos (`#0B0D14` + prisma sutil da marca)
+  5. Frota própria em ação (`#F4F4F1` + vitrine fotográfica real dos sensores)
+  6. Manifesto da marca (`#1D277A` + prisma sutil)
+  7. Chamada final chanfrada (`#FFFFFF` envolvendo bloco `#0B0D14`)
+- **Conversão para WhatsApp sem excesso:** presente apenas nos pontos de decisão naturais (cabeçalho fixo, abertura da Home, páginas de serviço/contato, CTA final e barra mobile).
