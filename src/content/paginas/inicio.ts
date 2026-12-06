@@ -4,7 +4,6 @@ export const CONTEUDO_INICIO = {
     titulo: "Topografia de alta precisão para projetos e obras sem retrabalho",
     subtitulo:
       "Levantamentos planialtimétricos, laser scanning 3D, batimetria, georreferenciamento e aerofotogrametria com frota própria e atuação em todo o Brasil.",
-    rotuloCtaPrincipal: "Pedir orçamento",
     rotuloCtaSecundario: "Conhecer soluções",
     video: "/videos/hero-quadrat-teste.mp4",
     imagem: "/images/hero-topografo.png",
@@ -45,37 +44,31 @@ export const CONTEUDO_INICIO = {
       "Nossos levantamentos orientam decisões críticas de engenharia, regularização e construção em diferentes frentes.",
     itens: [
       {
-        codigo: "01",
         titulo: "Construção civil e canteiros",
         descricao:
           "Locação de eixos, fundações, pilares, acompanhamento de terraplenagem e conferência de cotas durante toda a obra.",
       },
       {
-        codigo: "02",
         titulo: "Loteamentos e incorporação",
         descricao:
           "Levantamento planialtimétrico cadastral, estudo de relevo, divisão de lotes e apoio técnico para aprovações municipais.",
       },
       {
-        codigo: "03",
         titulo: "Indústrias e retrofit",
         descricao:
           "Laser scanning 3D de alta densidade para documentação As Built, modelagem BIM, tubulações e ampliações industriais.",
       },
       {
-        codigo: "04",
         titulo: "Imóveis rurais e agronegócio",
         descricao:
           "Georreferenciamento conforme normas do INCRA e SIGEF, certificação de divisas e mapeamento aéreo de grandes áreas.",
       },
       {
-        codigo: "05",
         titulo: "Recursos hídricos e barragens",
         descricao:
           "Batimetria com embarcação não tripulada para cálculo de volume de reservatórios, monitoramento de assoreamento e dragagem.",
       },
       {
-        codigo: "06",
         titulo: "Regularização fundiária (REURB)",
         descricao:
           "Mapeamento cadastral urbano e peças técnicas georreferenciadas para regularização de núcleos e parcelamentos.",
@@ -108,7 +101,6 @@ export const CONTEUDO_INICIO = {
         { palavra: "decisões.", indice: 5 },
       ],
     ],
-    totalPalavras: 6,
   },
   ctaFinal: {
     titulo: "Precisa de um levantamento preciso para sua obra ou imóvel?",

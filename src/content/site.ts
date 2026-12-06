@@ -1,6 +1,5 @@
 export const DADOS_SITE = {
   nomeMarca: "Quadrat Engenharia e Topografia",
-  nomeCurto: "Quadrat",
   tagline: "Precisão que transforma dados em decisões.",
   urlSite: "https://quadratengenharia.com",
   logo: "/images/logo-quadrat.png",
@@ -13,7 +12,6 @@ export const DADOS_SITE = {
     bairro: "Centro",
     cidade: "São José dos Pinhais",
     estado: "PR",
-    cep: "CEP 83005-350",
     completo:
       "R. Mal. Deodoro da Fonseca, 1485, Centro, São José dos Pinhais, PR, CEP 83005-350",
     urlGoogleMaps:

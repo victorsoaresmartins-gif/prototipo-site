@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
-import type { RegistroEquipamento } from "@/content/tecnologia";
+import type { RegistroEquipamento } from "@/content/catalogo/tecnologia";
 import { QuadroImagem } from "./QuadroImagem";
 import { Selo } from "@/components/ui/Selo";
 
-export interface ItemEquipamentoEditorial extends RegistroEquipamento {
+interface ItemEquipamentoEditorial extends RegistroEquipamento {
   servicosRelacionados: Array<{ slug: string; titulo: string }>;
 }
 
@@ -21,10 +21,10 @@ export function ListaEditorialEquipamentos({
         <article
           key={equipamento.slug}
           id={equipamento.slug}
-          className="overflow-hidden scroll-mt-24 bg-white border border-[#0B0D14]/20"
+          className="overflow-hidden scroll-mt-24 bg-white border border-tinta/20"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="bg-[#EAEAE5] border-b border-[#0B0D14]/15 lg:col-span-5 lg:border-r lg:border-b-0">
+            <div className="bg-papelEscuro border-b border-tinta/15 lg:col-span-5 lg:border-r lg:border-b-0">
               <QuadroImagem
                 caminho={equipamento.imagem}
                 textoAlternativo={equipamento.textoAlternativoImagem}
@@ -39,24 +39,24 @@ export function ListaEditorialEquipamentos({
               <div>
                 <Selo tom="azul">{equipamento.categoria}</Selo>
 
-                <h2 className="mt-2.5 heading-3 text-[#0B0D14]">
+                <h2 className="mt-2.5 titulo3 text-tinta">
                   {equipamento.nome}
                 </h2>
 
-                <p className="mt-2.5 body-3 text-[#252833]">
+                <p className="mt-2.5 corpo3 text-corpo">
                   {equipamento.resumo}
                 </p>
 
-                <dl className="mt-5 border-t-2 border-[#0B0D14] divide-y divide-[#0B0D14]/15">
+                <dl className="mt-5 border-t-2 border-tinta divide-y divide-tinta/15">
                   {equipamento.especificacoes.map((especificacao) => (
                     <div
                       key={especificacao.rotulo}
                       className="flex items-baseline justify-between gap-4 py-2.5"
                     >
-                      <dt className="body-6 font-medium text-[#252833]">
+                      <dt className="corpo6 font-medium text-corpo">
                         {especificacao.rotulo}
                       </dt>
-                      <dd className="text-right text-sm font-medium stat-number text-[#0B0D14]">
+                      <dd className="text-right text-sm font-medium numeroIndicador text-tinta">
                         {especificacao.valor}
                       </dd>
                     </div>
@@ -65,8 +65,8 @@ export function ListaEditorialEquipamentos({
               </div>
 
               {equipamento.servicosRelacionados.length > 0 && (
-                <div className="mt-6 pt-5 border-t border-[#0B0D14]/15">
-                  <p className="caption-mono-medium uppercase tracking-wider text-[#4D5263]">
+                <div className="mt-6 pt-5 border-t border-tinta/15">
+                  <p className="legendaMonoMedia uppercase tracking-wider text-ardosiaClara">
                     Usado em
                   </p>
                   <ul className="flex flex-wrap gap-2 mt-2.5">
@@ -74,7 +74,7 @@ export function ListaEditorialEquipamentos({
                       <li key={servico.slug}>
                         <Link
                           href={`/servicos/${servico.slug}`}
-                          className="group inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 title-4 text-[#0B0D14] bg-white border border-[#0B0D14]/25 transition-colors duration-150 hover:bg-[#1D277A] hover:border-[#1D277A] hover:text-white"
+                          className="group inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 subtitulo4 text-tinta bg-white border border-tinta/25 transition-colors duration-150 hover:bg-cobalto hover:border-cobalto hover:text-white"
                         >
                           <span>{servico.titulo}</span>
                           <ArrowRightIcon

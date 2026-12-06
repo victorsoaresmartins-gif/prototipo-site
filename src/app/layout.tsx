@@ -75,8 +75,8 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${manrope.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-screen text-[#252833] bg-white antialiased">
-        <a href="#conteudo-principal" className="skip-to-content">
+      <body className="min-h-screen text-corpo bg-white antialiased">
+        <a href="#conteudo-principal" className="pularParaConteudo">
           Ir para o conteúdo principal
         </a>
         <BarraNavegacao />

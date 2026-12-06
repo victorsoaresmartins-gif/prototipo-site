@@ -25,18 +25,18 @@ export function AvisoLgpd() {
     <aside
       role="dialog"
       aria-label="Aviso de cookies conforme a LGPD"
-      className="fixed right-4 bottom-20 left-4 z-40 p-5 bg-white border border-[#0B0D14] shadow-lg sm:right-6 sm:left-auto sm:max-w-[420px] md:bottom-6"
+      className="fixed right-4 bottom-20 left-4 z-40 p-5 bg-white border border-tinta shadow-lg sm:right-6 sm:left-auto sm:max-w-[420px] md:bottom-6"
     >
-      <p className="caption-mono-medium uppercase tracking-wider text-[#0B0D14]">
+      <p className="legendaMonoMedia uppercase tracking-wider text-tinta">
         Privacidade e cookies (LGPD)
       </p>
-      <p className="mt-2 body-6 text-[#2C3344]">
+      <p className="mt-2 corpo6 text-ardosia">
         Utilizamos cookies essenciais para o funcionamento do site e, mediante
         sua autorização, medição de cliques para melhorar o atendimento.
         Consulte nossa{" "}
         <Link
           href="/politica-de-privacidade"
-          className="font-semibold text-[#1D277A] underline underline-offset-4 hover:text-[#0B0D14]"
+          className="font-semibold text-cobalto underline underline-offset-4 hover:text-tinta"
         >
           Política de Privacidade
         </Link>

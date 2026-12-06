@@ -36,7 +36,7 @@ interface JanelaComRastreamento extends Window {
 }
 
 export function registrarEvento(
-  nomeEvento: "whatsapp_click" | "quote_form_submit" | "service_select",
+  nomeEvento: "whatsapp_click" | "quote_form_submit",
   parametros: Record<string, string | number | boolean>
 ): void {
   if (typeof window === "undefined") return;

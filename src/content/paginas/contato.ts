@@ -1,9 +1,3 @@
-export interface PerguntaFrequente {
-  id: string;
-  pergunta: string;
-  resposta: string;
-}
-
 export const CONTEUDO_CONTATO = {
   titulo: "Contato",
   introducao:
@@ -77,5 +71,5 @@ export const CONTEUDO_CONTATO = {
       resposta:
         "Sim. Topografia, Engenharia e Construção e Incorporação funcionam como frentes independentes. Você pode contratar exclusivamente o levantamento topográfico ou técnico que precisar.",
     },
-  ] as PerguntaFrequente[],
+  ],
 } as const;

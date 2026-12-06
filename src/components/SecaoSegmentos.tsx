@@ -1,4 +1,4 @@
-import { CONTEUDO_INICIO } from "@/content/inicio";
+import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
 import { Selo } from "@/components/ui/Selo";
 import { MarcaPrisma } from "@/components/ui/MarcaPrisma";
 
@@ -8,7 +8,7 @@ export function SecaoSegmentos() {
   return (
     <section
       aria-labelledby="home-segments-heading"
-      className="relative overflow-hidden bg-[#0B0D14] text-white"
+      className="relative overflow-hidden bg-tinta text-white"
     >
       {/* Assinatura sutil do prisma da Quadrat ao fundo */}
       <MarcaPrisma
@@ -22,21 +22,21 @@ export function SecaoSegmentos() {
           <Selo tom="escuro">{segmentos.sobretitulo}</Selo>
           <h2
             id="home-segments-heading"
-            className="mt-3 heading-2 text-white"
+            className="mt-3 titulo2 text-white"
           >
             {segmentos.titulo}
           </h2>
-          <p className="mt-3 body-3 text-[#C9D2F5]">{segmentos.introducao}</p>
+          <p className="mt-3 corpo3 text-azulGelo">{segmentos.introducao}</p>
         </div>
 
         <div className="grid grid-cols-1 gap-x-10 gap-y-8 mt-12 md:grid-cols-2 lg:grid-cols-3">
           {segmentos.itens.map((item) => (
             <div
               key={item.titulo}
-              className="pt-5 border-t border-white/20 transition-colors duration-200 hover:border-[#7D8EE8]"
+              className="pt-5 border-t border-white/20 transition-colors duration-200 hover:border-azulHover"
             >
-              <h3 className="heading-4 text-white">{item.titulo}</h3>
-              <p className="mt-2 body-6 text-[#C9D2F5]">{item.descricao}</p>
+              <h3 className="titulo4 text-white">{item.titulo}</h3>
+              <p className="mt-2 corpo6 text-azulGelo">{item.descricao}</p>
             </div>
           ))}
         </div>

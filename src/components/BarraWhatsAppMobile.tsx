@@ -10,7 +10,7 @@ export function BarraWhatsAppMobile() {
     <div
       role="region"
       aria-label="Atalho rápido de orçamento pelo WhatsApp"
-      className="fixed inset-x-0 bottom-0 z-30 px-4 py-2.5 bg-white border-t-2 border-[#0B0D14] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 px-4 py-2.5 bg-white border-t-2 border-tinta md:hidden"
     >
       <a
         href={montarLinkWhatsApp()}

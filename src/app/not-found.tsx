@@ -8,15 +8,15 @@ export default function PaginaNaoEncontrada() {
   return (
     <main
       id="conteudo-principal"
-      className="flex flex-col justify-center min-h-[70vh] bg-[#F4F4F1]"
+      className="flex flex-col justify-center min-h-[70vh] bg-papel"
     >
       <div className="max-w-7xl mx-auto w-full px-4 py-16 sm:px-6 lg:px-8">
-        <div className="chanfro-quadrat max-w-xl p-8 bg-white border-2 border-[#0B0D14]">
+        <div className="chanfro-quadrat max-w-xl p-8 bg-white border-2 border-tinta">
           <Selo tom="azul">Erro 404</Selo>
-          <h1 className="mt-3 heading-1 text-[#0B0D14]">
+          <h1 className="mt-3 titulo1 text-tinta">
             Página não encontrada.
           </h1>
-          <p className="mt-3 body-lead text-[#252833]">
+          <p className="mt-3 corpoDestaque text-corpo">
             O endereço acessado não existe ou foi movido. Retorne à página
             inicial da {DADOS_SITE.nomeMarca} ou entre em contato pelo WhatsApp.
           </p>

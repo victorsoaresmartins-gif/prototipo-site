@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { DADOS_SITE, montarLinkWhatsApp } from "@/content/site";
+
+function extrairMensagem(link: string): string {
+  return new URL(link).searchParams.get("text") ?? "";
+}
+
+describe("montarLinkWhatsApp", () => {
+  it("usa o número oficial e a mensagem padrão", () => {
+    const link = new URL(montarLinkWhatsApp());
+
+    expect(link.origin).toBe("https://api.whatsapp.com");
+    expect(link.searchParams.get("phone")).toBe(DADOS_SITE.numeroWhatsApp);
+    expect(link.searchParams.get("text")).toBe(
+      "Olá, equipe da Quadrat. Gostaria de solicitar um orçamento."
+    );
+  });
+
+  it("inclui o assunto na mensagem padrão", () => {
+    expect(extrairMensagem(montarLinkWhatsApp("Topografia"))).toBe(
+      "Olá, equipe da Quadrat. Gostaria de solicitar um orçamento para Topografia."
+    );
+  });
+
+  it("prioriza a mensagem personalizada sobre o assunto", () => {
+    const mensagem =
+      "Olá, equipe da Quadrat. Meu nome é Ana. Gostaria de solicitar um orçamento de Batimetria em Curitiba, PR.";
+
+    expect(extrairMensagem(montarLinkWhatsApp("Topografia", mensagem))).toBe(
+      mensagem
+    );
+  });
+});

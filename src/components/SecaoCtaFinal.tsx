@@ -24,7 +24,7 @@ export function SecaoCtaFinal({
 }: PropriedadesSecaoCtaFinal) {
   return (
     <section className="max-w-7xl mx-auto px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-      <div className="chanfro-quadrat relative overflow-hidden flex flex-col items-start justify-between gap-7 p-7 bg-[#0B0D14] border-l-4 border-l-[#1D277A] sm:p-10 lg:flex-row lg:items-center lg:p-12">
+      <div className="chanfro-quadrat relative overflow-hidden flex flex-col items-start justify-between gap-7 p-7 bg-tinta border-l-4 border-l-cobalto sm:p-10 lg:flex-row lg:items-center lg:p-12">
         <MarcaPrisma
           corPrincipal="#1D277A"
           corBarra="#2B389E"
@@ -32,9 +32,9 @@ export function SecaoCtaFinal({
         />
 
         <div className="relative z-10 max-w-2xl">
-          <h2 className="heading-2 text-white">{titulo}</h2>
+          <h2 className="titulo2 text-white">{titulo}</h2>
           {descricao && (
-            <p className="mt-3 body-lead text-[#C9D2F5]">{descricao}</p>
+            <p className="mt-3 corpoDestaque text-azulGelo">{descricao}</p>
           )}
         </div>
 

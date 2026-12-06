@@ -20,36 +20,22 @@
 
 :root {
   /* Identidade visual Quadrat — derivada diretamente do logo (azul cobalto + preto + mineral) */
-  --bg-page: #FFFFFF;
-  --bg-surface: #F4F4F1;
-  --bg-surface-strong: #EAEAE5;
-  --bg-dark: #0B0D14;
-  --bg-dark-elevated: #121626;
+  --fundoPagina: #FFFFFF;
 
-  --border-subtle: rgba(11, 13, 20, 0.16);
-  --border-strong: #0B0D14;
+  --textoForte: #0B0D14;
+  --textoCorpo: #252833;
 
-  --text-strong: #0B0D14;
-  --text-body: #252833;
-  --text-muted: #4D5263;
-
-  --brand-cobalt: #1D277A;
-  --brand-cobalt-dark: #131A57;
-  --brand-cobalt-soft: #E9ECFA;
-
-  --status-positive-text: #1F6B43;
-  --status-positive-bg: #E6F4EC;
+  --marcaCobalto: #1D277A;
 
   /* Escala tipográfica */
-  --type-12: 0.75rem;
-  --type-14: 0.875rem;
-  --type-16: 1rem;
-  --type-18: 1.125rem;
-  --type-20: 1.25rem;
-  --type-24: 1.5rem;
-  --type-32: clamp(1.625rem, 2.3vw, 2rem);
-  --type-44: clamp(1.9rem, 3.3vw, 2.625rem);
-  --type-56: clamp(2.25rem, 4.4vw, 3.5rem);
+  --tipo12: 0.75rem;
+  --tipo14: 0.875rem;
+  --tipo16: 1rem;
+  --tipo18: 1.125rem;
+  --tipo20: 1.25rem;
+  --tipo32: clamp(1.625rem, 2.3vw, 2rem);
+  --tipo44: clamp(1.9rem, 3.3vw, 2.625rem);
+  --tipo56: clamp(2.25rem, 4.4vw, 3.5rem);
 }
 
 @theme inline {
@@ -58,18 +44,50 @@
   --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono Fallback", ui-monospace, monospace;
 }
 
+@theme {
+  /* Paleta Quadrat — identidade visual exposta como utilitários do Tailwind */
+  --color-tinta: #0B0D14;
+  --color-grafite: #151B2B;
+  --color-corpo: #252833;
+  --color-ardosia: #2C3344;
+  --color-ardosiaMedia: #475066;
+  --color-ardosiaClara: #4D5263;
+  --color-papel: #F4F4F1;
+  --color-papelEscuro: #EAEAE5;
+  --color-papelAzul: #EDF1F8;
+
+  --color-cobalto: #1D277A;
+  --color-azulGelo: #C9D2F5;
+  --color-azulNeblina: #9EADF5;
+  --color-azulDestaque: #8B9CF0;
+  --color-azulHover: #7D8EE8;
+  --color-azulTexto: #DCE2F2;
+  --color-azulTextoClaro: #DCE3FA;
+  --color-azulGeloClaro: #E8ECFA;
+  --color-azulPalido: #E9ECFA;
+
+  /* Status */
+  --color-sucesso: #1F6B43;
+  --color-sucessoFundo: #E6F4EC;
+  --color-sucessoBorda: #BBDCC9;
+  --color-sucessoBotao: #15803D;
+  --color-sucessoBotaoBorda: #14532D;
+  --color-sucessoBotaoHover: #166534;
+  --color-erro: #9B1C1C;
+}
+
 @layer base {
   html {
-    background-color: var(--bg-page);
-    color: var(--text-strong);
+    background-color: var(--fundoPagina);
+    color: var(--textoForte);
     font-family: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--bg-page);
-    color: var(--text-body);
+    background-color: var(--fundoPagina);
+    color: var(--textoCorpo);
     overflow-x: clip;
     font-style: normal;
   }
@@ -82,7 +100,7 @@
   }
 
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--brand-cobalt);
+    outline: 2px solid var(--marcaCobalto);
     outline-offset: 2px;
   }
 }
@@ -103,113 +121,113 @@
    Hierarquia Tipográfica — Public Sans + IBM Plex Mono
    ========================================================================== */
 
-.heading-1 {
-  font-size: var(--type-56);
+.titulo1 {
+  font-size: var(--tipo56);
   line-height: 1.08;
   font-weight: 700;
   letter-spacing: -0.028em;
   text-wrap: balance;
 }
 
-.heading-2 {
-  font-size: var(--type-44);
+.titulo2 {
+  font-size: var(--tipo44);
   line-height: 1.12;
   font-weight: 700;
   letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
-.heading-3 {
-  font-size: var(--type-32);
+.titulo3 {
+  font-size: var(--tipo32);
   line-height: 1.18;
   font-weight: 600;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-.heading-4 {
-  font-size: var(--type-20);
+.titulo4 {
+  font-size: var(--tipo20);
   line-height: 1.28;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
-.heading-5 {
-  font-size: var(--type-18);
+.titulo5 {
+  font-size: var(--tipo18);
   line-height: 1.35;
   font-weight: 600;
   text-wrap: balance;
 }
 
-.title-2 {
-  font-size: var(--type-18);
+.subtitulo2 {
+  font-size: var(--tipo18);
   line-height: 1.4;
   font-weight: 600;
 }
 
-.title-3 {
-  font-size: var(--type-16);
+.subtitulo3 {
+  font-size: var(--tipo16);
   line-height: 1.45;
   font-weight: 600;
 }
 
-.title-4 {
-  font-size: var(--type-14);
+.subtitulo4 {
+  font-size: var(--tipo14);
   line-height: 1.4;
   font-weight: 600;
 }
 
-.body-lead {
-  font-size: var(--type-18);
+.corpoDestaque {
+  font-size: var(--tipo18);
   line-height: 1.6;
   font-weight: 400;
   text-wrap: pretty;
 }
 
-.body-3 {
-  font-size: var(--type-16);
+.corpo3 {
+  font-size: var(--tipo16);
   line-height: 1.62;
   font-weight: 400;
   text-wrap: pretty;
 }
 
-.body-6 {
-  font-size: var(--type-14);
+.corpo6 {
+  font-size: var(--tipo14);
   line-height: 1.55;
   font-weight: 400;
   text-wrap: pretty;
 }
 
-.button-md {
-  font-size: var(--type-16);
+.botaoMedio {
+  font-size: var(--tipo16);
   line-height: 1.4;
   font-weight: 600;
 }
 
-.button-sm {
-  font-size: var(--type-14);
+.botaoPequeno {
+  font-size: var(--tipo14);
   line-height: 1.4;
   font-weight: 600;
 }
 
-.caption-mono {
+.legendaMono {
   font-family: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
-  font-size: var(--type-12);
+  font-size: var(--tipo12);
   line-height: 1.4;
   font-weight: 500;
   letter-spacing: 0.02em;
 }
 
-.caption-mono-medium {
+.legendaMonoMedia {
   font-family: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
-  font-size: var(--type-12);
+  font-size: var(--tipo12);
   line-height: 1.4;
   font-weight: 600;
   letter-spacing: 0.05em;
 }
 
-.stat-number-display {
+.numeroIndicadorDestaque {
   font-size: clamp(2rem, 3.2vw, 2.75rem);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -217,26 +235,26 @@
   letter-spacing: -0.025em;
 }
 
-.stat-number {
+.numeroIndicador {
   font-family: var(--font-ibm-plex-mono), "IBM Plex Mono Fallback", ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
   line-height: 1.25;
 }
 
-.skip-to-content {
+.pularParaConteudo {
   position: fixed;
   top: -120px;
   left: 16px;
   z-index: 100;
-  background-color: var(--brand-cobalt);
+  background-color: var(--marcaCobalto);
   color: #FFFFFF;
   padding: 12px 16px;
-  font-size: var(--type-14);
+  font-size: var(--tipo14);
   font-weight: 600;
 }
 
-.skip-to-content:focus {
+.pularParaConteudo:focus {
   top: 16px;
 }
 

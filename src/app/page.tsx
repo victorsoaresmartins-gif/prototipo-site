@@ -6,9 +6,9 @@ import { SecaoSegmentos } from "@/components/SecaoSegmentos";
 import { SecaoFrotaDestaque } from "@/components/SecaoFrotaDestaque";
 import { SecaoTagline } from "@/components/SecaoTagline";
 import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
-import { CONTEUDO_INICIO } from "@/content/inicio";
-import { listarServicosPorGrupo } from "@/content/servicos";
-import { listarEquipamentosPorSlugs } from "@/content/tecnologia";
+import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
+import { listarServicosPorGrupo } from "@/content/catalogo/servicos";
+import { listarEquipamentosPorSlugs } from "@/content/catalogo/tecnologia";
 import { DADOS_SITE, SEO_PAGINAS } from "@/content/site";
 
 export const metadata: Metadata = {

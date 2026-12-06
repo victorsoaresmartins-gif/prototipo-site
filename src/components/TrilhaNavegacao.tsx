@@ -31,8 +31,8 @@ export function TrilhaNavegacao({
                   aria-hidden="true"
                   className={
                     escuro
-                      ? "caption-mono text-white/40"
-                      : "caption-mono text-[#4D5263]"
+                      ? "legendaMono text-white/40"
+                      : "legendaMono text-ardosiaClara"
                   }
                 >
                   /
@@ -43,8 +43,8 @@ export function TrilhaNavegacao({
                   aria-current={ehUltimo ? "page" : undefined}
                   className={
                     escuro
-                      ? "caption-mono text-white"
-                      : "caption-mono text-[#0B0D14]"
+                      ? "legendaMono text-white"
+                      : "legendaMono text-tinta"
                   }
                 >
                   {item.rotulo}
@@ -54,8 +54,8 @@ export function TrilhaNavegacao({
                   href={item.caminho}
                   className={
                     escuro
-                      ? "inline-flex items-center min-h-8 caption-mono text-[#C9D2F5] transition-colors duration-150 hover:text-white"
-                      : "inline-flex items-center min-h-8 caption-mono text-[#1D277A] transition-colors duration-150 hover:text-[#0B0D14]"
+                      ? "inline-flex items-center min-h-8 legendaMono text-azulGelo transition-colors duration-150 hover:text-white"
+                      : "inline-flex items-center min-h-8 legendaMono text-cobalto transition-colors duration-150 hover:text-tinta"
                   }
                 >
                   {item.rotulo}

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { DADOS_SITE } from "@/content/site";
-import { LISTA_SERVICOS } from "@/content/servicos";
+import { LISTA_SERVICOS } from "@/content/catalogo/servicos";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const rotasEstaticas = [

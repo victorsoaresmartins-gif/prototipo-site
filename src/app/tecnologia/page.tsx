@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { TrilhaNavegacao } from "@/components/TrilhaNavegacao";
+import { CabecalhoPagina } from "@/components/CabecalhoPagina";
 import { ListaEditorialEquipamentos } from "@/components/ListaEditorialEquipamentos";
 import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
-import { Selo } from "@/components/ui/Selo";
-import { MarcaPrisma } from "@/components/ui/MarcaPrisma";
 import { SEO_PAGINAS } from "@/content/site";
 import {
   CONTEUDO_PAGINA_TECNOLOGIA,
   LISTA_EQUIPAMENTOS,
-} from "@/content/tecnologia";
-import { buscarServicoPorSlug } from "@/content/servicos";
+} from "@/content/catalogo/tecnologia";
+import { buscarServicoPorSlug } from "@/content/catalogo/servicos";
 
 export const metadata: Metadata = {
   title: SEO_PAGINAS.tecnologia.titulo,
@@ -33,32 +31,17 @@ export default function PaginaTecnologia() {
 
   return (
     <main id="conteudo-principal" className="bg-white">
-      <section className="relative overflow-hidden bg-[#0B0D14] text-white">
-        <MarcaPrisma
-          corPrincipal="#1D277A"
-          corBarra="#2B389E"
-          className="pointer-events-none absolute -right-12 top-1/2 -translate-y-1/2 w-[340px] opacity-25 select-none"
-        />
+      <CabecalhoPagina
+        itensTrilha={[
+          { rotulo: "Início", caminho: "/" },
+          { rotulo: "Tecnologia" },
+        ]}
+        sobretitulo="Frota própria"
+        titulo={CONTEUDO_PAGINA_TECNOLOGIA.titulo}
+        introducao={CONTEUDO_PAGINA_TECNOLOGIA.introducao}
+      />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 pt-8 pb-12 sm:px-6 md:pt-10 md:pb-14 lg:px-8">
-          <TrilhaNavegacao
-            tom="escuro"
-            itens={[
-              { rotulo: "Início", caminho: "/" },
-              { rotulo: "Tecnologia" },
-            ]}
-          />
-          <Selo tom="escuro">Frota própria</Selo>
-          <h1 className="max-w-3xl mt-3 heading-1 text-white">
-            {CONTEUDO_PAGINA_TECNOLOGIA.titulo}
-          </h1>
-          <p className="max-w-2xl mt-3 body-lead text-[#C9D2F5]">
-            {CONTEUDO_PAGINA_TECNOLOGIA.introducao}
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-[#F4F4F1]">
+      <section className="bg-papel">
         <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <ListaEditorialEquipamentos equipamentos={equipamentos} />
         </div>

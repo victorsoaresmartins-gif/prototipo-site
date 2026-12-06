@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ModeloPaginaServico } from "@/components/ModeloPaginaServico";
-import { LISTA_SERVICOS, buscarServicoPorSlug } from "@/content/servicos";
+import { LISTA_SERVICOS, buscarServicoPorSlug } from "@/content/catalogo/servicos";
 
 interface PropriedadesPaginaDetalheServico {
   params: Promise<{ slug: string }>;

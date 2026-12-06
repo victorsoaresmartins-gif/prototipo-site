@@ -4,14 +4,13 @@ import {
   MapPinIcon,
   WhatsappLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import { TrilhaNavegacao } from "@/components/TrilhaNavegacao";
+import { CabecalhoPagina } from "@/components/CabecalhoPagina";
 import { FormularioOrcamento } from "@/components/FormularioOrcamento";
 import { AcordeaoPerguntas } from "@/components/AcordeaoPerguntas";
 import { Selo } from "@/components/ui/Selo";
 import { classeBotao } from "@/components/ui/Botao";
-import { MarcaPrisma } from "@/components/ui/MarcaPrisma";
 import { DADOS_SITE, SEO_PAGINAS, montarLinkWhatsApp } from "@/content/site";
-import { CONTEUDO_CONTATO } from "@/content/contato";
+import { CONTEUDO_CONTATO } from "@/content/paginas/contato";
 
 export const metadata: Metadata = {
   title: SEO_PAGINAS.contato.titulo,
@@ -27,37 +26,24 @@ export const metadata: Metadata = {
 export default function PaginaContato() {
   return (
     <main id="conteudo-principal" className="bg-white">
-      {/* Cabeçalho */}
-      <section className="relative overflow-hidden bg-[#0B0D14] text-white">
-        <MarcaPrisma
-          corPrincipal="#1D277A"
-          corBarra="#2B389E"
-          className="pointer-events-none absolute -right-12 top-1/2 -translate-y-1/2 w-[340px] opacity-25 select-none"
-        />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 pt-8 pb-12 sm:px-6 md:pt-10 md:pb-14 lg:px-8">
-          <TrilhaNavegacao
-            tom="escuro"
-            itens={[{ rotulo: "Início", caminho: "/" }, { rotulo: "Contato" }]}
-          />
-          <Selo tom="escuro">Atendimento técnico</Selo>
-          <h1 className="max-w-3xl mt-3 heading-1 text-white">
-            {CONTEUDO_CONTATO.titulo}
-          </h1>
-          <p className="max-w-2xl mt-3 body-lead text-[#C9D2F5]">
-            {CONTEUDO_CONTATO.introducao}
-          </p>
-        </div>
-      </section>
+      <CabecalhoPagina
+        itensTrilha={[
+          { rotulo: "Início", caminho: "/" },
+          { rotulo: "Contato" },
+        ]}
+        sobretitulo="Atendimento técnico"
+        titulo={CONTEUDO_CONTATO.titulo}
+        introducao={CONTEUDO_CONTATO.introducao}
+      />
 
       {/* Canais e Formulário */}
       <section className="bg-white">
         <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-              <div className="flex flex-col gap-6 pt-5 border-t-2 border-[#0B0D14] lg:col-span-5">
+              <div className="flex flex-col gap-6 pt-5 border-t-2 border-tinta lg:col-span-5">
                 <div>
-                  <h2 className="heading-3 text-[#0B0D14]">Canais diretos</h2>
-                  <p className="mt-1.5 body-6 text-[#252833]">
+                  <h2 className="titulo3 text-tinta">Canais diretos</h2>
+                  <p className="mt-1.5 corpo6 text-corpo">
                     Atendimento imediato por WhatsApp ou e-mail comercial.
                   </p>
 
@@ -85,17 +71,17 @@ export default function PaginaContato() {
                   </a>
                 </div>
 
-                <dl className="border-t border-[#0B0D14]/20 divide-y divide-[#0B0D14]/15">
+                <dl className="border-t border-tinta/20 divide-y divide-tinta/15">
                   <div className="py-3.5">
-                    <dt className="caption-mono-medium uppercase tracking-wider text-[#4D5263]">
+                    <dt className="legendaMonoMedia uppercase tracking-wider text-ardosiaClara">
                       WhatsApp
                     </dt>
-                    <dd className="mt-1 title-3 text-[#0B0D14]">
+                    <dd className="mt-1 subtitulo3 text-tinta">
                       <a
                         href={montarLinkWhatsApp()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#0B0D14] transition-colors duration-150 hover:text-[#1D277A]"
+                        className="text-tinta transition-colors duration-150 hover:text-cobalto"
                       >
                         {DADOS_SITE.telefoneWhatsAppExibicao}
                       </a>
@@ -103,13 +89,13 @@ export default function PaginaContato() {
                   </div>
 
                   <div className="py-3.5">
-                    <dt className="caption-mono-medium uppercase tracking-wider text-[#4D5263]">
+                    <dt className="legendaMonoMedia uppercase tracking-wider text-ardosiaClara">
                       E-mail
                     </dt>
-                    <dd className="mt-1 title-3 text-[#0B0D14]">
+                    <dd className="mt-1 subtitulo3 text-tinta">
                       <a
                         href={`mailto:${DADOS_SITE.email}`}
-                        className="text-[#0B0D14] transition-colors duration-150 hover:text-[#1D277A]"
+                        className="text-tinta transition-colors duration-150 hover:text-cobalto"
                       >
                         {DADOS_SITE.email}
                       </a>
@@ -117,10 +103,10 @@ export default function PaginaContato() {
                   </div>
 
                   <div className="py-3.5">
-                    <dt className="caption-mono-medium uppercase tracking-wider text-[#4D5263]">
+                    <dt className="legendaMonoMedia uppercase tracking-wider text-ardosiaClara">
                       Endereço
                     </dt>
-                    <dd className="mt-1 body-6 font-medium text-[#0B0D14]">
+                    <dd className="mt-1 corpo6 font-medium text-tinta">
                       {DADOS_SITE.endereco.completo}
                     </dd>
                     <dd className="mt-2">
@@ -128,7 +114,7 @@ export default function PaginaContato() {
                         href={DADOS_SITE.endereco.urlGoogleMaps}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 min-h-10 button-sm text-[#1D277A] underline underline-offset-4 transition-colors duration-150 hover:text-[#0B0D14]"
+                        className="inline-flex items-center gap-1.5 min-h-10 botaoPequeno text-cobalto underline underline-offset-4 transition-colors duration-150 hover:text-tinta"
                       >
                         <MapPinIcon
                           size={16}
@@ -146,10 +132,10 @@ export default function PaginaContato() {
                   </div>
 
                   <div className="pt-3.5">
-                    <dt className="caption-mono-medium uppercase tracking-wider text-[#4D5263]">
+                    <dt className="legendaMonoMedia uppercase tracking-wider text-ardosiaClara">
                       Horário de atendimento
                     </dt>
-                    <dd className="mt-1 body-6 font-medium text-[#0B0D14]">
+                    <dd className="mt-1 corpo6 font-medium text-tinta">
                       {DADOS_SITE.horarioAtendimento}
                     </dd>
                   </div>
@@ -167,7 +153,7 @@ export default function PaginaContato() {
       <section
         id="faq"
         aria-labelledby="contact-faq-heading"
-        className="scroll-mt-24 bg-[#F4F4F1]"
+        className="scroll-mt-24 bg-papel"
       >
         <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -175,11 +161,11 @@ export default function PaginaContato() {
               <Selo tom="azul">Central de dúvidas</Selo>
               <h2
                 id="contact-faq-heading"
-                className="mt-3 heading-2 text-[#0B0D14]"
+                className="mt-3 titulo2 text-tinta"
               >
                 {CONTEUDO_CONTATO.tituloPerguntas}
               </h2>
-              <p className="mt-3 body-3 text-[#252833]">
+              <p className="mt-3 corpo3 text-corpo">
                 {CONTEUDO_CONTATO.introducaoPerguntas}
               </p>
             </div>

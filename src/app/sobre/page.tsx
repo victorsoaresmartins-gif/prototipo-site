@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { TrilhaNavegacao } from "@/components/TrilhaNavegacao";
+import { CabecalhoPagina } from "@/components/CabecalhoPagina";
 import { QuadroImagem } from "@/components/QuadroImagem";
 import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
 import { Selo } from "@/components/ui/Selo";
-import { MarcaPrisma } from "@/components/ui/MarcaPrisma";
 import { SEO_PAGINAS } from "@/content/site";
-import { CONTEUDO_SOBRE } from "@/content/sobre";
+import { CONTEUDO_SOBRE } from "@/content/paginas/sobre";
 
 export const metadata: Metadata = {
   title: SEO_PAGINAS.sobre.titulo,
@@ -23,28 +22,15 @@ export const metadata: Metadata = {
 export default function PaginaSobre() {
   return (
     <main id="conteudo-principal" className="bg-white">
-      {/* Cabeçalho */}
-      <section className="relative overflow-hidden bg-[#0B0D14] text-white">
-        <MarcaPrisma
-          corPrincipal="#1D277A"
-          corBarra="#2B389E"
-          className="pointer-events-none absolute -right-12 top-1/2 -translate-y-1/2 w-[340px] opacity-25 select-none"
-        />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 pt-8 pb-12 sm:px-6 md:pt-10 md:pb-14 lg:px-8">
-          <TrilhaNavegacao
-            tom="escuro"
-            itens={[{ rotulo: "Início", caminho: "/" }, { rotulo: "Sobre" }]}
-          />
-          <Selo tom="escuro">Institucional</Selo>
-          <h1 className="max-w-3xl mt-3 heading-1 text-white">
-            {CONTEUDO_SOBRE.titulo}
-          </h1>
-          <p className="max-w-2xl mt-3 body-lead text-[#C9D2F5]">
-            {CONTEUDO_SOBRE.introducao}
-          </p>
-        </div>
-      </section>
+      <CabecalhoPagina
+        itensTrilha={[
+          { rotulo: "Início", caminho: "/" },
+          { rotulo: "Sobre" },
+        ]}
+        sobretitulo="Institucional"
+        titulo={CONTEUDO_SOBRE.titulo}
+        introducao={CONTEUDO_SOBRE.introducao}
+      />
 
       {/* Quem somos */}
       <section className="bg-white">
@@ -52,13 +38,13 @@ export default function PaginaSobre() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Selo tom="azul">A empresa</Selo>
-              <h2 className="mt-2 heading-2 text-[#0B0D14]">
+              <h2 className="mt-2 titulo2 text-tinta">
                 {CONTEUDO_SOBRE.quemSomos.titulo}
               </h2>
             </div>
             <div className="flex flex-col gap-4 lg:col-span-8">
               {CONTEUDO_SOBRE.quemSomos.paragrafos.map((paragrafo, indice) => (
-                <p key={indice} className="body-3 text-[#252833]">
+                <p key={indice} className="corpo3 text-corpo">
                   {paragrafo}
                 </p>
               ))}
@@ -68,13 +54,13 @@ export default function PaginaSobre() {
       </section>
 
       {/* Áreas de atuação */}
-      <section className="bg-[#F4F4F1]">
+      <section className="bg-papel">
         <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <Selo tom="azul">Frentes de atuação</Selo>
-          <h2 className="mt-2 heading-2 text-[#0B0D14]">
+          <h2 className="mt-2 titulo2 text-tinta">
             {CONTEUDO_SOBRE.areasAtuacao.titulo}
           </h2>
-          <p className="max-w-3xl mt-4 pt-3 body-3 text-[#0B0D14] border-t-2 border-[#0B0D14]">
+          <p className="max-w-3xl mt-4 pt-3 corpo3 text-tinta border-t-2 border-tinta">
             {CONTEUDO_SOBRE.areasAtuacao.observacao}
           </p>
 
@@ -83,24 +69,24 @@ export default function PaginaSobre() {
               <Link
                 key={area.titulo}
                 href={area.caminho}
-                className="group flex flex-col justify-between h-full p-6 bg-white border border-[#0B0D14]/20 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#0B0D14]"
+                className="group flex flex-col justify-between h-full p-6 bg-white border border-tinta/20 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-tinta"
               >
                 <div>
-                  <h3 className="heading-4 text-[#0B0D14] group-hover:text-[#1D277A]">
+                  <h3 className="titulo4 text-tinta group-hover:text-cobalto">
                     {area.titulo}
                   </h3>
-                  <p className="mt-2.5 body-6 text-[#252833]">
+                  <p className="mt-2.5 corpo6 text-corpo">
                     {area.descricao}
                   </p>
                 </div>
-                <div className="flex items-center justify-between gap-2 mt-6 pt-4 border-t border-[#0B0D14]/15">
-                  <span className="title-4 text-[#0B0D14] group-hover:text-[#1D277A]">
+                <div className="flex items-center justify-between gap-2 mt-6 pt-4 border-t border-tinta/15">
+                  <span className="subtitulo4 text-tinta group-hover:text-cobalto">
                     Conhecer área
                   </span>
                   <ArrowRightIcon
                     size={16}
                     weight="bold"
-                    className="text-[#0B0D14] transition-transform duration-150 group-hover:translate-x-1 group-hover:text-[#1D277A]"
+                    className="text-tinta transition-transform duration-150 group-hover:translate-x-1 group-hover:text-cobalto"
                     aria-hidden="true"
                   />
                 </div>
@@ -115,7 +101,7 @@ export default function PaginaSobre() {
         <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <div className="mb-8">
             <Selo tom="azul">Diretrizes</Selo>
-            <h2 className="mt-2 heading-2 text-[#0B0D14]">
+            <h2 className="mt-2 titulo2 text-tinta">
               Missão, visão e valores
             </h2>
           </div>
@@ -124,12 +110,12 @@ export default function PaginaSobre() {
             {CONTEUDO_SOBRE.principios.map((principio) => (
               <div
                 key={principio.rotulo}
-                className="pt-5 border-t-2 border-[#0B0D14]"
+                className="pt-5 border-t-2 border-tinta"
               >
-                <p className="caption-mono-medium uppercase tracking-wider text-[#1D277A]">
+                <p className="legendaMonoMedia uppercase tracking-wider text-cobalto">
                   {principio.rotulo}
                 </p>
-                <p className="mt-3 heading-5 text-[#0B0D14]">
+                <p className="mt-3 titulo5 text-tinta">
                   {principio.texto}
                 </p>
               </div>
@@ -139,7 +125,7 @@ export default function PaginaSobre() {
       </section>
 
       {/* Equipe e presença nacional */}
-      <section className="bg-[#F4F4F1]">
+      <section className="bg-papel">
         <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 md:py-16 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
@@ -157,12 +143,12 @@ export default function PaginaSobre() {
               />
             </div>
 
-            <div className="pt-5 border-t-2 border-[#0B0D14] lg:col-span-5">
+            <div className="pt-5 border-t-2 border-tinta lg:col-span-5">
               <Selo tom="azul">Alcance operacional</Selo>
-              <h2 className="mt-2 heading-3 text-[#0B0D14]">
+              <h2 className="mt-2 titulo3 text-tinta">
                 {CONTEUDO_SOBRE.presencaNacional.titulo}
               </h2>
-              <p className="mt-3 body-3 text-[#252833]">
+              <p className="mt-3 corpo3 text-corpo">
                 {CONTEUDO_SOBRE.presencaNacional.descricao}
               </p>
             </div>

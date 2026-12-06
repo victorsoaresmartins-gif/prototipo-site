@@ -4,7 +4,6 @@ interface PropriedadesQuadroImagem {
   caminho?: string;
   textoAlternativo: string;
   legendaPlaceholder: string;
-  legenda?: string;
   classeProporcao?: string;
   tamanhos?: string;
   precarregar?: boolean;
@@ -15,15 +14,14 @@ export function QuadroImagem({
   caminho,
   textoAlternativo,
   legendaPlaceholder,
-  legenda,
   classeProporcao = "aspect-[4/3]",
   tamanhos = "(max-width: 1024px) 100vw, 48vw",
   precarregar = false,
   comBorda = false,
 }: PropriedadesQuadroImagem) {
   const classeMoldura = comBorda
-    ? "overflow-hidden bg-[#EDF1F8] border border-[#151B2B]"
-    : "overflow-hidden bg-[#EDF1F8]";
+    ? "overflow-hidden bg-papelAzul border border-grafite"
+    : "overflow-hidden bg-papelAzul";
 
   if (!caminho) {
     return (
@@ -31,24 +29,19 @@ export function QuadroImagem({
         <div
           role="img"
           aria-label={textoAlternativo}
-          className={`flex items-center justify-center w-full px-6 text-center bg-[#EDF1F8] ${classeProporcao}`}
+          className={`flex items-center justify-center w-full px-6 text-center bg-papelAzul ${classeProporcao}`}
         >
-          <span className="caption-mono text-[#2C3344]">
+          <span className="legendaMono text-ardosia">
             {legendaPlaceholder}
           </span>
         </div>
-        {legenda && (
-          <figcaption className="px-4 py-2.5 caption-mono text-[#2C3344] bg-white border-t border-[#151B2B]/15">
-            {legenda}
-          </figcaption>
-        )}
       </figure>
     );
   }
 
   return (
     <figure className={classeMoldura}>
-      <div className={`relative w-full bg-[#EDF1F8] ${classeProporcao}`}>
+      <div className={`relative w-full bg-papelAzul ${classeProporcao}`}>
         <Image
           src={caminho}
           alt={textoAlternativo}
@@ -59,11 +52,6 @@ export function QuadroImagem({
           className="object-cover object-center"
         />
       </div>
-      {legenda && (
-        <figcaption className="px-4 py-2.5 caption-mono text-[#2C3344] bg-white border-t border-[#151B2B]/15">
-          {legenda}
-        </figcaption>
-      )}
     </figure>
   );
 }

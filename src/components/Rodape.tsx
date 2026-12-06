@@ -7,14 +7,14 @@ import {
   ITENS_NAVEGACAO_PRINCIPAL,
   montarLinkWhatsApp,
 } from "@/content/site";
-import { LISTA_SERVICOS } from "@/content/servicos";
+import { LISTA_SERVICOS } from "@/content/catalogo/servicos";
 import { registrarEvento } from "@/lib/rastreamento";
 
 export function Rodape() {
   const linkWhatsApp = montarLinkWhatsApp();
 
   return (
-    <footer className="bg-[#F4F4F1] border-t-2 border-[#0B0D14]">
+    <footer className="bg-papel border-t-2 border-tinta">
       <div className="max-w-7xl mx-auto px-4 pt-8 pb-20 sm:px-6 md:py-8 lg:px-8">
         <div className="grid grid-cols-1 gap-7 md:grid-cols-12 md:gap-6">
           {/* Identidade e endereço */}
@@ -34,17 +34,17 @@ export function Rodape() {
               />
             </Link>
 
-            <p className="mt-2.5 body-6 font-semibold text-[#0B0D14]">
+            <p className="mt-2.5 corpo6 font-semibold text-tinta">
               {DADOS_SITE.tagline}
             </p>
-            <p className="mt-1.5 text-xs leading-5 text-[#4D5263]">
+            <p className="mt-1.5 text-xs leading-5 text-ardosiaClara">
               {DADOS_SITE.endereco.completo} · {DADOS_SITE.horarioAtendimento}
             </p>
           </div>
 
           {/* Navegação */}
           <div className="md:col-span-2">
-            <p className="caption-mono-medium uppercase tracking-wider text-[#0B0D14]">
+            <p className="legendaMonoMedia uppercase tracking-wider text-tinta">
               Navegação
             </p>
             <ul className="flex flex-col gap-1 mt-2">
@@ -52,7 +52,7 @@ export function Rodape() {
                 <li key={item.caminho}>
                   <Link
                     href={item.caminho}
-                    className="inline-flex items-center py-0.5 body-6 text-[#252833] transition-colors duration-150 hover:text-[#1D277A]"
+                    className="inline-flex items-center py-0.5 corpo6 text-corpo transition-colors duration-150 hover:text-cobalto"
                   >
                     {item.rotulo}
                   </Link>
@@ -63,7 +63,7 @@ export function Rodape() {
 
           {/* Serviços em 2 colunas compactas */}
           <div className="md:col-span-4">
-            <p className="caption-mono-medium uppercase tracking-wider text-[#0B0D14]">
+            <p className="legendaMonoMedia uppercase tracking-wider text-tinta">
               Serviços
             </p>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-1 mt-2">
@@ -71,7 +71,7 @@ export function Rodape() {
                 <li key={servico.slug}>
                   <Link
                     href={`/servicos/${servico.slug}`}
-                    className="inline-flex items-center py-0.5 body-6 text-[#252833] transition-colors duration-150 hover:text-[#1D277A]"
+                    className="inline-flex items-center py-0.5 corpo6 text-corpo transition-colors duration-150 hover:text-cobalto"
                   >
                     {servico.titulo}
                   </Link>
@@ -82,7 +82,7 @@ export function Rodape() {
 
           {/* Contato direto */}
           <div className="md:col-span-2">
-            <p className="caption-mono-medium uppercase tracking-wider text-[#0B0D14]">
+            <p className="legendaMonoMedia uppercase tracking-wider text-tinta">
               Contato
             </p>
             <ul className="flex flex-col gap-1 mt-2">
@@ -97,7 +97,7 @@ export function Rodape() {
                       service: "geral",
                     })
                   }
-                  className="inline-flex items-center py-0.5 body-6 font-semibold text-[#0B0D14] transition-colors duration-150 hover:text-[#1D277A]"
+                  className="inline-flex items-center py-0.5 corpo6 font-semibold text-tinta transition-colors duration-150 hover:text-cobalto"
                 >
                   {DADOS_SITE.telefoneWhatsAppExibicao}
                 </a>
@@ -105,7 +105,7 @@ export function Rodape() {
               <li>
                 <a
                   href={`mailto:${DADOS_SITE.email}`}
-                  className="inline-flex items-center py-0.5 text-xs font-medium break-all text-[#1D277A] transition-colors duration-150 hover:text-[#0B0D14]"
+                  className="inline-flex items-center py-0.5 text-xs font-medium break-all text-cobalto transition-colors duration-150 hover:text-tinta"
                 >
                   {DADOS_SITE.email}
                 </a>
@@ -114,25 +114,25 @@ export function Rodape() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-2 mt-6 pt-4 border-t border-[#0B0D14]/15 sm:flex-row sm:items-center">
-          <p className="caption-mono text-[#4D5263]">
+        <div className="flex flex-col items-start justify-between gap-2 mt-6 pt-4 border-t border-tinta/15 sm:flex-row sm:items-center">
+          <p className="legendaMono text-ardosiaClara">
             © 2026 {DADOS_SITE.nomeMarca}
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 caption-mono text-[#4D5263]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 legendaMono text-ardosiaClara">
             <Link
               href="/politica-de-privacidade"
-              className="transition-colors duration-150 hover:text-[#0B0D14]"
+              className="transition-colors duration-150 hover:text-tinta"
             >
               Privacidade
             </Link>
             <Link
               href="/termos"
-              className="transition-colors duration-150 hover:text-[#0B0D14]"
+              className="transition-colors duration-150 hover:text-tinta"
             >
               Termos de Uso
             </Link>
-            <span className="text-[#1D277A]">
+            <span className="text-cobalto">
               {DADOS_SITE.endereco.cidade}, {DADOS_SITE.endereco.estado}
             </span>
           </div>

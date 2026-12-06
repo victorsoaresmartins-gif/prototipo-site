@@ -2,14 +2,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/estilos";
 
 const variantesSelo = cva(
-  "inline-flex items-center gap-2.5 caption-mono-medium uppercase tracking-wider",
+  "inline-flex items-center gap-2.5 legendaMonoMedia uppercase tracking-wider",
   {
     variants: {
       tom: {
-        azul: "text-[#1D277A]",
-        marinho: "text-[#0B0D14]",
-        escuro: "text-[#C9D2F5]",
-        sucesso: "px-2.5 py-1 text-[#1F6B43] bg-[#E6F4EC] border border-[#1F6B43]/40",
+        azul: "text-cobalto",
+        marinho: "text-tinta",
+        escuro: "text-azulGelo",
+        sucesso: "px-2.5 py-1 text-sucesso bg-sucessoFundo border border-sucesso/40",
       },
     },
     defaultVariants: {
@@ -33,13 +33,13 @@ export function Selo({ children, tom = "azul", className }: PropriedadesSelo) {
           <span
             className={cn(
               "inline-block w-3.5 h-2.5 -skew-x-12",
-              tom === "escuro" ? "bg-white" : "bg-[#1D277A]"
+              tom === "escuro" ? "bg-white" : "bg-cobalto"
             )}
           />
           <span
             className={cn(
               "inline-block w-1 h-2.5 -skew-x-12",
-              tom === "escuro" ? "bg-[#7D8EE8]" : "bg-[#0B0D14]"
+              tom === "escuro" ? "bg-azulHover" : "bg-tinta"
             )}
           />
         </span>

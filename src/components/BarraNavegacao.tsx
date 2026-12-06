@@ -14,8 +14,7 @@ import {
 import { registrarEvento } from "@/lib/rastreamento";
 import { classeBotao } from "@/components/ui/Botao";
 import { cn } from "@/lib/estilos";
-
-const CURVA_SAIDA: [number, number, number, number] = [0.22, 1, 0.36, 1];
+import { CURVA_ANIMACAO } from "@/lib/animacao";
 
 export function BarraNavegacao() {
   const caminhoAtual = usePathname();
@@ -53,7 +52,7 @@ export function BarraNavegacao() {
   const linkWhatsApp = montarLinkWhatsApp();
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 border-b border-[#0B0D14]/20 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 w-full bg-white/95 border-b border-tinta/20 backdrop-blur-sm">
       <nav
         aria-label="Navegação principal"
         className="flex items-center justify-between max-w-7xl h-18 mx-auto px-4 sm:px-6 lg:px-8"
@@ -83,10 +82,10 @@ export function BarraNavegacao() {
                   href={item.caminho}
                   aria-current={rotaAtiva ? "page" : undefined}
                   className={cn(
-                    "relative inline-flex items-center h-18 title-4 transition-colors duration-150",
+                    "relative inline-flex items-center h-18 subtitulo4 transition-colors duration-150",
                     rotaAtiva
-                      ? "text-[#0B0D14] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#1D277A]"
-                      : "text-[#252833] hover:text-[#1D277A]"
+                      ? "text-tinta after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-cobalto"
+                      : "text-corpo hover:text-cobalto"
                   )}
                 >
                   {item.rotulo}
@@ -128,7 +127,7 @@ export function BarraNavegacao() {
                 ? "Fechar menu de navegação"
                 : "Abrir menu de navegação"
             }
-            className="inline-flex items-center justify-center w-11 h-11 text-[#0B0D14] border border-[#0B0D14] transition-colors duration-150 hover:bg-[#0B0D14] hover:text-white md:hidden"
+            className="inline-flex items-center justify-center w-11 h-11 text-tinta border border-tinta transition-colors duration-150 hover:bg-tinta hover:text-white md:hidden"
           >
             {menuAberto ? (
               <XIcon size={22} weight="regular" aria-hidden="true" />
@@ -149,11 +148,11 @@ export function BarraNavegacao() {
             initial={prefereMovimentoReduzido ? false : { opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={prefereMovimentoReduzido ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.2, ease: CURVA_SAIDA }}
-            className="fixed inset-x-0 top-[73px] bottom-0 z-50 overflow-y-auto bg-white border-t border-[#0B0D14] md:hidden"
+            transition={{ duration: 0.2, ease: CURVA_ANIMACAO }}
+            className="fixed inset-x-0 top-[73px] bottom-0 z-50 overflow-y-auto bg-white border-t border-tinta md:hidden"
           >
             <div className="flex flex-col justify-between max-w-7xl min-h-full mx-auto px-5 py-6">
-              <ul className="flex flex-col divide-y divide-[#0B0D14]/15 border-b border-[#0B0D14]/15">
+              <ul className="flex flex-col divide-y divide-tinta/15 border-b border-tinta/15">
                 {ITENS_NAVEGACAO_PRINCIPAL.map((item, indice) => {
                   const rotaAtiva = verificarRotaAtiva(item.caminho);
                   return (
@@ -164,15 +163,15 @@ export function BarraNavegacao() {
                         aria-current={rotaAtiva ? "page" : undefined}
                         onClick={fecharMenu}
                         className={cn(
-                          "flex items-center justify-between min-h-14 py-3 title-2 transition-colors duration-150",
+                          "flex items-center justify-between min-h-14 py-3 subtitulo2 transition-colors duration-150",
                           rotaAtiva
-                            ? "text-[#1D277A]"
-                            : "text-[#0B0D14] hover:text-[#1D277A]"
+                            ? "text-cobalto"
+                            : "text-tinta hover:text-cobalto"
                         )}
                       >
                         <span>{item.rotulo}</span>
                         {rotaAtiva && (
-                          <span className="caption-mono text-[#1D277A]">
+                          <span className="legendaMono text-cobalto">
                             Atual
                           </span>
                         )}
@@ -207,7 +206,7 @@ export function BarraNavegacao() {
                   />
                   <span>Solicitar Orçamento no WhatsApp</span>
                 </a>
-                <p className="caption-mono text-[#4D5263]">
+                <p className="legendaMono text-ardosiaClara">
                   {DADOS_SITE.endereco.cidade}, {DADOS_SITE.endereco.estado}
                 </p>
               </div>
